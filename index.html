@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mlbb Samar Battle Squad</title>
+<style>
+  :root {
+    --bg:#f4f6fb;
+    --card:#fff;
+    --ink:#182230;
+    --muted:#687386;
+    --line:#e7eaf0;
+    --blue:#315efb;
+    --blue2:#244bd4
+  }
+  * {
+    box-sizing: border-box
+    }
+
+  body  
+    {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Inter,Arial,sans-serif
+    }
+  button,input,textarea{
+    font:inherit
+  }
+  button {
+    cursor:pointer;border:0
+  }
+  .hidden{
+    display:none!important
+  
+  }
+  .muted {
+    color:var(--muted)
+  }
+  .small {
+    font-size:12px
+  }
+  .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#172554,#315efb)}
+  .auth-card{width:min(420px,100%);background:white;border-radius:22px;padding:30px;box-shadow:0 20px 70px #07143d55}
+  .brand{font-size:27px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--blue)}
+  .auth-card h1{margin:25px 0 6px;font-size:25px}.auth-card p{color:var(--muted);margin:0 0 22px}
+  .field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;margin:7px 0 12px;outline:none;background:#fff}
+  .field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb18}
+  .primary{background:var(--blue);color:white;padding:12px 16px;border-radius:11px;font-weight:700}.primary:hover{background:var(--blue2)}
+  .secondary{background:#eef2ff;color:#294bd0;padding:10px 13px;border-radius:10px;font-weight:700}
+  .link{color:var(--blue);font-weight:700;background:none;padding:0}
+  .auth-submit{width:100%;margin-top:7px}.notice{min-height:18px;font-size:13px;margin:8px 0;color:#c0392b}
+  .app{min-height:100vh}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1160px)/2));position:sticky;top:0;z-index:5}
+  .topbar .brand{font-size:23px}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e7edff;color:#294bd0;font-weight:800;overflow:hidden;flex-shrink:0}
+  .layout{max-width:1160px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:220px minmax(0,610px) 260px;gap:22px}
+  .panel,.post,.composer{background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .sidebar{padding:14px;height:max-content;position:sticky;top:86px}.navbtn{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:10px;background:none;text-align:left;color:#344054;font-weight:650;margin:2px 0}.navbtn.active,.navbtn:hover{background:#eef2ff;color:var(--blue)}
+  .profile-mini{padding:13px 8px 17px;border-bottom:1px solid var(--line);margin-bottom:9px}.profile-mini strong{display:block;margin-top:8px}
+  .feed{min-width:0}.composer{padding:16px;margin-bottom:17px}.composer-head{display:flex;gap:10px;align-items:center}.composer textarea{resize:vertical;min-height:68px;margin-top:13px}
+  .composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.file-label{display:inline-flex;align-items:center;gap:7px;background:#f2f4f7;padding:10px 12px;border-radius:10px;font-weight:650;font-size:13px;cursor:pointer}.file-label input{display:none}
+  .post{margin-bottom:17px;overflow:hidden}.post-head{display:flex;align-items:center;gap:10px;padding:14px 16px}.post-head .meta{flex:1;min-width:0}.post-head strong{display:block}.post-media{width:100%;max-height:520px;object-fit:contain;background:#101828;display:block}.post-caption{padding:12px 16px 3px;line-height:1.45;overflow-wrap:anywhere}.post-actions{display:flex;align-items:center;gap:16px;padding:12px 16px}.action{background:none;color:#475467;font-weight:650;padding:3px 0}.action.liked{color:#e04467}.post-time{font-size:11px;color:var(--muted);margin-left:auto}
+  .comments{padding:0 16px 15px;border-top:1px solid var(--line)}
+  .comment-list{display:flex;flex-direction:column;gap:10px;padding:12px 0}
+  .comment{display:flex;gap:8px;align-items:flex-start;font-size:13px;overflow-wrap:anywhere}
+  .comment .avatar{width:30px;height:30px;font-size:12px}
+  .comment-body{background:#f4f6fb;border-radius:11px;padding:8px 11px;min-width:0;flex:1}
+  .comment-body strong{display:block;margin-bottom:3px}
+  .comment-form{display:flex;gap:8px;align-items:center}
+  .comment-form input{flex:1;min-width:0;margin:0;padding:10px 12px}
+  .comment-form button{white-space:nowrap;padding:10px 13px}
+  .right-panel{padding:16px;height:max-content;position:sticky;top:86px}.right-panel h3{font-size:15px;margin:0 0 14px}.person{display:flex;align-items:center;gap:9px;margin:13px 0}.person .info{flex:1;min-width:0}.person strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis}.person button{font-size:12px;padding:8px 10px}
+  .profile-view{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:17px}.profile-cover{height:95px;border-radius:12px;background:linear-gradient(120deg,#172554,#6b8cff);margin-bottom:-35px}.profile-main{display:flex;align-items:end;gap:14px;padding:0 12px}.profile-main .avatar{width:76px;height:76px;border:4px solid white;font-size:24px}.stats{display:flex;gap:22px;margin-top:16px;color:var(--muted);font-size:13px}.stats b{color:var(--ink)}
+  .message-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px}.chat-list,.chat-window,.notice-list{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.chat-person{display:flex;align-items:center;gap:9px;padding:10px;border-radius:10px;background:none;width:100%;text-align:left}.chat-person.active,.chat-person:hover{background:#eef2ff}.chat-window{min-height:390px;display:flex;flex-direction:column}.chat-messages{flex:1;min-height:260px;max-height:430px;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:80%;padding:10px 12px;border-radius:13px;background:#f0f2f6;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#e4eaff;color:#203d9b}.bubble small{display:block;margin-top:4px;opacity:.65}.chat-compose{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}.chat-compose input{flex:1;min-width:0}.notice-item{padding:13px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}.notice-item.unread{background:#f1f5ff}.notice-item:last-child{border-bottom:0}.badge-count{background:#e04467;color:#fff;border-radius:99px;padding:2px 7px;font-size:11px;margin-left:auto}.profile-link{background:none;padding:0;text-align:left;color:inherit;font-weight:700}.empty{text-align:center;padding:38px 15px;color:var(--muted);background:white;border:1px dashed #d5dbe6;border-radius:15px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#182230;color:white;padding:11px 17px;border-radius:10px;z-index:10;box-shadow:0 6px 25px #0002}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.right-panel{display:none}}
+@media(max-width:620px){
+    .message-layout{grid-template-columns:1fr}
+    .chat-list{max-height:170px;overflow:auto}
+    .topbar{padding:0 12px;gap:8px}
+    .topbar .brand{font-size:clamp(14px,4vw,20px);letter-spacing:-.5px;min-width:0;line-height:1.15}
+    .top-actions{gap:6px;flex-shrink:0}
+    .top-actions #topName{display:none}
+    .top-actions .secondary{display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;font-size:12px;white-space:nowrap}
+    .layout{display:block;margin:14px auto;padding:0 10px}
+    .sidebar{position:static;display:flex;gap:4px;padding:6px;margin-bottom:13px;overflow-x:auto}
+    .profile-mini{display:none}
+    .navbtn{width:auto;white-space:nowrap;padding:10px;font-size:13px;flex-shrink:0}
+    .navbtn span.label{display:inline}
+    .composer{padding:13px}
+    .post{border-radius:13px}
+    .profile-main{padding:0 2px}
+    .stats{gap:14px}
+}
+</style>
+</head>
+<body>
+<section id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">Mlbb Samar <span>Battle Squad</span></div>
+    <div id="loginBox">
+      <h1>Welcome back</h1><p>Log in to see what's happening.</p>
+      <form id="loginForm">
+        <input class="field" id="loginUser" placeholder="Username" autocomplete="username" required>
+        <input class="field" id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button class="primary auth-submit">Log in</button>
+      </form>
+      <div class="notice" id="loginNotice"></div>
+      <p class="small">New to Mlbb Samar Battle Squad? <button class="link" id="showRegister">Create an account</button></p>
+    </div>
+    <div id="registerBox" class="hidden">
+      <h1>Create your account</h1><p>Join the squad and share your moments.</p>
+      <form id="registerForm">
+        <input class="field" id="regName" placeholder="Display name" maxlength="30" required>
+        <input class="field" id="regUser" placeholder="Username (letters and numbers)" minlength="3" maxlength="20" required>
+        <input class="field" id="regPass" type="password" placeholder="Password (at least 6 characters)" minlength="6" required>
+        <button class="primary auth-submit">Create account</button>
+      </form>
+      <div class="notice" id="registerNotice"></div>
+      <p class="small">Already registered? <button class="link" id="showLogin">Log in</button></p>
+    </div>
+    <p class="small muted" style="margin-top:20px">Your login, accounts, and posts are saved in this browser. Log out to end your session.</p>
+  </div>
+</section>
+
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="brand">Mlbb Samar <span>Battle Squad</span></div>
+    <div class="top-actions"><span id="topName" class="small muted"></span><button id="logout" class="secondary">Log out</button></div>
+  </header>
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="profile-mini"><div id="sideAvatar" class="avatar">U</div><strong id="sideName"></strong><span id="sideHandle" class="small muted"></span></div>
+      <button class="navbtn active" data-view="feed">⌂ <span class="label">Home feed</span></button>
+      <button class="navbtn" data-view="explore">⌕ <span class="label">Explore people</span></button>
+      <button class="navbtn" data-view="profile">◎ <span class="label">My profile</span></button>
+      <button class="navbtn" data-view="messages">✉ <span class="label">Messages</span></button>
+      <button class="navbtn" data-view="notifications">♧ <span class="label">Notifications</span><span id="notifBadge" class="badge-count hidden">0</span></button>
+    </aside>
+    <main class="feed" id="mainContent"></main>
+    <aside class="panel right-panel"><h3>People to follow</h3><div id="suggestions"></div><p class="small muted">Follow people to see their posts in your feed.</p></aside>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const KEY = "socialHubDataV1";
+const SESSION_KEY = "socialHubSessionV1";
+const VIEW_STATE_KEY = "mlbbSamarViewStateV1";
+let db = loadDB(), currentUser = null, currentView = "feed", selectedChatId = null, currentProfileId = null;
+function loadDB(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    return saved && Array.isArray(saved.users) && Array.isArray(saved.posts)
+      ? {...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],messages:Array.isArray(saved.messages)?saved.messages:[],profileViews:Array.isArray(saved.profileViews)?saved.profileViews:[]} : {users:[],posts:[],notifications:[],messages:[]};
+  } catch { return {users:[],posts:[],notifications:[],messages:[],profileViews:[]}; }
+}
+function restoreSession(){
+  try {
+    const userId = localStorage.getItem(SESSION_KEY);
+    if (!userId) return false;
+    const user = userById(userId);
+    if (!user) { localStorage.removeItem(SESSION_KEY); return false; }
+    enterApp(user, false);
+    return true;
+  } catch { return false; }
+}
+function saveSession(user){
+  try { localStorage.setItem(SESSION_KEY, user.id); }
+  catch { toast("Your browser could not save the login session."); }
+}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function userById(id){return db.users.find(u=>u.id===id)}
+function initials(name){return (name||"U").trim().slice(0,1).toUpperCase()}
+function avatarHTML(user,extra=""){return `<div class="avatar ${extra}">${esc(initials(user?.name))}</div>`}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.remove("hidden");setTimeout(()=>el.classList.add("hidden"),2300)}
+function showAuth(which="login"){document.getElementById("auth").classList.remove("hidden");document.getElementById("app").classList.add("hidden");document.getElementById("loginBox").classList.toggle("hidden",which!=="login");document.getElementById("registerBox").classList.toggle("hidden",which!=="register")}
+function loadViewState(user){
+  try { const all=JSON.parse(localStorage.getItem(VIEW_STATE_KEY)||"{}"); const state=all[user.id]||{}; const allowed=["feed","explore","profile","messages","notifications"]; currentView=allowed.includes(state.view)?state.view:"feed"; selectedChatId=state.chatId||null; currentProfileId=state.profileId||user.id; }
+  catch { currentView="feed"; selectedChatId=null; currentProfileId=user.id; }
+}
+function saveViewState(){
+  if(!currentUser)return;
+  try { const all=JSON.parse(localStorage.getItem(VIEW_STATE_KEY)||"{}"); all[currentUser.id]={view:currentView,chatId:selectedChatId,profileId:currentProfileId||currentUser.id}; localStorage.setItem(VIEW_STATE_KEY,JSON.stringify(all)); }
+  catch(error) { console.warn("Could not save current page:",error); }
+}
+function enterApp(user, remember=true){currentUser=user;loadViewState(user);if(remember)saveSession(user);document.getElementById("auth").classList.add("hidden");document.getElementById("app").classList.remove("hidden");renderApp()}
+function renderApp(){if(!currentUser)return;document.getElementById("topName").textContent=currentUser.name;document.getElementById("sideAvatar").textContent=initials(currentUser.name);document.getElementById("sideName").textContent=currentUser.name;document.getElementById("sideHandle").textContent="@"+currentUser.username;document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===currentView));updateNotifBadge();renderMain();renderSuggestions()}
+function addNotification(toUserId,fromUserId,type,text,extraId=null){if(!toUserId||toUserId===fromUserId)return;db.notifications=db.notifications||[];db.notifications.push({id:crypto.randomUUID(),toUserId,fromUserId,type,text,extraId,createdAt:Date.now(),read:false});saveDB();updateNotifBadge()}
+function updateNotifBadge(){const badge=document.getElementById("notifBadge");if(!badge||!currentUser)return;const count=(db.notifications||[]).filter(n=>n.toUserId===currentUser.id&&!n.read).length;badge.textContent=count;badge.classList.toggle("hidden",count===0)}
+function renderMain(){const main=document.getElementById("mainContent");if(currentView==="feed")renderFeed(main);else if(currentView==="explore")renderExplore(main);else if(currentView==="messages")renderMessages(main);else if(currentView==="notifications")renderNotifications(main);else renderProfile(main,currentProfileId||currentUser.id)}
+function renderComposer(){return `<section class="composer"><div class="composer-head">${avatarHTML(currentUser)}<strong>Share something, ${esc(currentUser.name)}?</strong></div><form id="postForm"><textarea class="field" id="caption" placeholder="Write a caption..." maxlength="500"></textarea><div class="composer-bottom"><label class="file-label">＋ Photo / video<input id="mediaFile" type="file" accept="image/*,video/*"></label><span id="fileName" class="small muted">Choose a photo or video</span><button class="primary" type="submit">Publish post</button></div></form><div id="postNotice" class="notice"></div></section>`}
+function postCard(post){const author=userById(post.userId);if(!author)return "";const liked=(post.likes||[]).includes(currentUser.id);const comments=Array.isArray(post.comments)?post.comments:[];let media=post.data? (post.type==="video"?`<video class="post-media" src="${post.data}" controls preload="metadata"></video>`:`<img class="post-media" src="${post.data}" alt="Post by ${esc(author.name)}">`):"";return `<article class="post"><div class="post-head">${avatarHTML(author)}<div class="meta"><strong>${esc(author.name)}</strong><span class="small muted">@${esc(author.username)}</span></div>${author.id!==currentUser.id?`<button class="secondary small" data-follow="${author.id}">${(currentUser.following||[]).includes(author.id)?"Following":"Follow"}</button>`:""}<span class="post-time">${new Date(post.createdAt).toLocaleDateString()}</span></div>${media}<div class="post-caption">${esc(post.caption||"")}</div><div class="post-actions"><button class="action ${liked?"liked":""}" data-like="${post.id}">${liked?"♥":"♡"} ${post.likes?.length||0} likes</button><span class="small muted">${post.type==="video"?"Video":"Photo"}</span><span class="small muted">${comments.length} comments</span></div><section class="comments"><div class="comment-list">${comments.map(c=>{const commenter=userById(c.userId);return `<div class="comment">${avatarHTML(commenter||{name:c.name})}<div class="comment-body"><strong>${esc(commenter?.name||c.name||"Member")}</strong>${esc(c.text)}<div class="small muted">${new Date(c.createdAt).toLocaleString()}</div></div></div>`}).join("")||`<span class="small muted">No comments yet. Be the first to comment.</span>`}</div><form class="comment-form" data-comment-form="${post.id}"><input class="field" name="comment" placeholder="Write a comment..." maxlength="300" aria-label="Write a comment" required><button class="primary" type="submit">Comment</button></form></section></article>`}
+function renderFeed(main){const followed=[...(currentUser.following||[]),currentUser.id];const posts=db.posts.filter(p=>followed.includes(p.userId)).sort((a,b)=>b.createdAt-a.createdAt);main.innerHTML=renderComposer()+(posts.length?posts.map(postCard).join(""):`<div class="empty"><h3>Your feed is quiet</h3><p>Follow people in Explore or publish your first post.</p><button class="primary" data-goto="explore">Find people</button></div>`);wirePosts();wireComposer()}
+function renderExplore(main){const people=db.users.filter(u=>u.id!==currentUser.id);main.innerHTML=`<section class="profile-view"><h2 style="margin:0 0 5px">Explore people</h2><p class="muted small">Find people and follow their updates.</p>${people.length?people.map(personRow).join(""):`<div class="empty">No other users yet. Create another demo account to try following.</div>`}</section>`;wireFollow()}
+function personRow(u){const following=(currentUser.following||[]).includes(u.id);return `<div class="person">${avatarHTML(u)}<div class="info"><button class="profile-link" data-profile="${u.id}">${esc(u.name)}</button><span class="small muted">@${esc(u.username)} · ${(u.followers||[]).length} followers</span></div><button class="${following?"secondary":"primary"}" data-follow="${u.id}">${following?"Following":"Follow"}</button></div>`}
+function renderSuggestions(){const box=document.getElementById("suggestions");const people=db.users.filter(u=>u.id!==currentUser.id&&!(currentUser.following||[]).includes(u.id)).slice(0,5);box.innerHTML=people.length?people.map(personRow).join(""):`<span class="small muted">You're following everyone here.</span>`;wireFollow()}
+function renderProfile(main,id){const u=userById(id);if(!u)return;if(id!==currentUser.id){const last=(db.profileViews||[]).find(v=>v.viewerId===currentUser.id&&v.profileId===id&&Date.now()-v.createdAt<60000);if(!last){db.profileViews=db.profileViews||[];db.profileViews.push({viewerId:currentUser.id,profileId:id,createdAt:Date.now()});addNotification(id,currentUser.id,"view",`${currentUser.name} viewed your profile.`)}}const posts=db.posts.filter(p=>p.userId===id).sort((a,b)=>b.createdAt-a.createdAt);const isMe=id===currentUser.id;const following=(currentUser.following||[]).includes(id);main.innerHTML=`<section class="profile-view"><div class="profile-cover"></div><div class="profile-main">${avatarHTML(u)}<div style="flex:1"><h2 style="margin:0">${esc(u.name)}</h2><span class="small muted">@${esc(u.username)}</span></div>${!isMe?`<button class="${following?"secondary":"primary"}" data-follow="${id}">${following?"Following":"Follow"}</button>`:""}</div><div class="stats"><span><b>${posts.length}</b> posts</span><span><b>${(u.followers||[]).length}</b> followers</span><span><b>${(u.following||[]).length}</b> following</span></div></section>${posts.length?posts.map(postCard).join(""):`<div class="empty">No posts yet.</div>`}`;wirePosts();wireFollow()}
+function renderNotifications(main){const list=(db.notifications||[]).filter(n=>n.toUserId===currentUser.id).sort((a,b)=>b.createdAt-a.createdAt);list.forEach(n=>n.read=true);saveDB();updateNotifBadge();main.innerHTML=`<section class="profile-view"><h2 style="margin-top:0">Notifications</h2><p class="small muted">Likes, follows, messages, and profile views.</p><div class="notice-list">${list.length?list.map(n=>{const from=userById(n.fromUserId);return `<div class="notice-item"><div class="avatar">${esc(initials(from?.name||"U"))}</div><div><strong>${esc(from?.name||"Someone")}</strong><div>${esc(n.text)}</div><span class="small muted">${new Date(n.createdAt).toLocaleString()}</span></div></div>`}).join(""):`<div class="empty">You're all caught up. No notifications yet.</div>`}</div></section>`}
+function renderMessages(main){const people=db.users.filter(u=>u.id!==currentUser.id);if(!selectedChatId||!userById(selectedChatId))selectedChatId=people[0]?.id||null;saveViewState();const peer=userById(selectedChatId);const chats=people.map(u=>`<button class="chat-person ${u.id===selectedChatId?"active":""}" data-chat="${u.id}">${avatarHTML(u)}<span><strong>${esc(u.name)}</strong><br><span class="small muted">@${esc(u.username)}</span></span></button>`).join("");const msgs=(db.messages||[]).filter(m=>(m.from===currentUser.id&&m.to===selectedChatId)||(m.from===selectedChatId&&m.to===currentUser.id)).sort((a,b)=>a.createdAt-b.createdAt);main.innerHTML=`<section class="profile-view"><h2 style="margin-top:0">Messages</h2><div class="message-layout"><div class="chat-list">${chats||`<p class="small muted">No other members yet. Create another demo account to test messaging.</p>`}</div><div class="chat-window">${peer?`<strong>${esc(peer.name)}</strong><div class="chat-messages" id="chatMessages">${msgs.length?msgs.map(m=>`<div class="bubble ${m.from===currentUser.id?"mine":""}">${esc(m.text)}<small>${new Date(m.createdAt).toLocaleTimeString()}</small></div>`).join(""):`<p class="muted small">Start a conversation with ${esc(peer.name)}.</p>`}</div><form class="chat-compose" id="messageForm"><input class="field" id="messageText" placeholder="Write a message..." maxlength="1000" required><button class="primary">Send</button></form>`:`<div class="empty">Choose a member to start messaging.</div>`}</div></div></section>`;document.querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>{selectedChatId=b.dataset.chat;saveViewState();renderMessages(main)});const form=document.getElementById("messageForm");if(form)form.onsubmit=e=>{e.preventDefault();const input=document.getElementById("messageText"),text=input.value.trim();if(!text||!peer)return;db.messages=db.messages||[];db.messages.push({id:crypto.randomUUID(),from:currentUser.id,to:peer.id,text,createdAt:Date.now()});addNotification(peer.id,currentUser.id,"message",`${currentUser.name} sent you a message.`);saveDB();renderMessages(main)}}
+function wireComposer(){const form=document.getElementById("postForm");if(!form)return;const file=document.getElementById("mediaFile");file.addEventListener("change",()=>{document.getElementById("fileName").textContent=file.files[0]?.name||"Choose a photo or video"});form.addEventListener("submit",async e=>{e.preventDefault();const f=file.files[0],caption=document.getElementById("caption").value.trim();if(!f&&!caption){document.getElementById("postNotice").textContent="Add a caption or choose a photo/video.";return}if(f&&f.size>8*1024*1024){document.getElementById("postNotice").textContent="Please choose a file smaller than 8 MB for this browser demo.";return}let data=null,type=null;if(f){data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});type=f.type.startsWith("video/")?"video":"image"}db.posts.push({id:crypto.randomUUID(),userId:currentUser.id,caption,data,type,likes:[],createdAt:Date.now()});saveDB();toast("Your post is published!");renderApp()})}
+function wireFollow(){document.querySelectorAll("[data-follow]").forEach(btn=>btn.onclick=()=>toggleFollow(btn.dataset.follow))}
+function toggleFollow(id){if(id===currentUser.id)return;const target=userById(id);if(!target)return;currentUser.following=currentUser.following||[];target.followers=target.followers||[];if(currentUser.following.includes(id)){currentUser.following=currentUser.following.filter(x=>x!==id);target.followers=target.followers.filter(x=>x!==currentUser.id)}else{currentUser.following.push(id);if(!target.followers.includes(currentUser.id))target.followers.push(currentUser.id);addNotification(id,currentUser.id,"follow",`${currentUser.name} started following you.`)}saveDB();renderApp()}
+function wirePosts(){wireFollow();document.querySelectorAll("[data-like]").forEach(btn=>btn.onclick=()=>{const p=db.posts.find(x=>x.id===btn.dataset.like);if(!p)return;p.likes=p.likes||[];const wasLiked=p.likes.includes(currentUser.id);p.likes=wasLiked?p.likes.filter(x=>x!==currentUser.id):[...p.likes,currentUser.id];if(!wasLiked)addNotification(p.userId,currentUser.id,"like",`${currentUser.name} liked your post.`,p.id);saveDB();renderMain()});document.querySelectorAll("[data-comment-form]").forEach(form=>form.onsubmit=e=>{e.preventDefault();const post=db.posts.find(x=>x.id===form.dataset.commentForm);const input=form.elements.comment;const text=input.value.trim();if(!post||!text)return;post.comments=Array.isArray(post.comments)?post.comments:[];post.comments.push({id:crypto.randomUUID(),userId:currentUser.id,name:currentUser.name,text,createdAt:Date.now()});if(post.userId!==currentUser.id)addNotification(post.userId,currentUser.id,"comment",`${currentUser.name} commented on your post.`,post.id);saveDB();renderMain()});document.querySelectorAll("[data-goto]").forEach(btn=>btn.onclick=()=>{currentView=btn.dataset.goto;if(currentView==="profile")currentProfileId=currentUser.id;saveViewState();renderApp()});document.querySelectorAll("[data-profile]").forEach(btn=>btn.onclick=()=>{currentView="profile";currentProfileId=btn.dataset.profile;saveViewState();renderProfile(document.getElementById("mainContent"),currentProfileId);document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===currentView))})}
+document.getElementById("showRegister").onclick=()=>showAuth("register");document.getElementById("showLogin").onclick=()=>showAuth("login");
+document.getElementById("registerForm").onsubmit=e=>{e.preventDefault();const name=document.getElementById("regName").value.trim(),username=document.getElementById("regUser").value.trim().toLowerCase(),password=document.getElementById("regPass").value;const msg=document.getElementById("registerNotice");if(!/^[a-z0-9_]+$/.test(username)){msg.textContent="Use only letters, numbers, and underscores in username.";return}if(db.users.some(u=>u.username===username)){msg.textContent="That username is already taken.";return}const user={id:crypto.randomUUID(),name,username,password,following:[],followers:[]};db.users.push(user);saveDB();e.target.reset();enterApp(user)};
+document.getElementById("loginForm").onsubmit=e=>{e.preventDefault();const username=document.getElementById("loginUser").value.trim().toLowerCase(),password=document.getElementById("loginPass").value;const user=db.users.find(u=>u.username===username&&u.password===password);if(!user){document.getElementById("loginNotice").textContent="Incorrect username or password.";return}e.target.reset();enterApp(user)};
+document.getElementById("logout").onclick=()=>{try{localStorage.removeItem(SESSION_KEY)}catch{}currentUser=null;showAuth("login");toast("You have been logged out.")};
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>{currentView=b.dataset.view;if(currentView==="profile")currentProfileId=currentUser.id;saveViewState();renderApp()});
+if (!restoreSession()) showAuth("login");
+</script>
+</body>
+</html>
